@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tif Yang · 编程笔记与实验</title>
+<style>
+*{box-sizing:border-box}html{background:#f7f7ee;color:#192e25;font:16px Arial,"Microsoft YaHei",sans-serif;scroll-behavior:smooth}body{width:min(1120px,88%);margin:auto}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}nav,footer,header,section,.controls{display:flex;align-items:center;justify-content:space-between;gap:24px}nav,footer{height:86px;font-size:14px}nav{border-bottom:1px solid #adb6aa}nav b{margin-right:auto;font:bold 25px monospace;letter-spacing:-2px}i{color:#fa5520;font-style:normal}header{padding:64px 0 72px}header img{width:47%}small{font:bold 13px monospace;letter-spacing:1.6px}h1{font-size:clamp(68px,9.4vw,128px);letter-spacing:-.085em;margin:22px 0;line-height:1}p{line-height:1.9;color:#495950;margin:16px 0 26px}button,.cta{display:inline-block;background:#192e25;color:white;border:0;border-radius:7px;font:inherit;font-size:15px;padding:14px 22px;cursor:pointer}button:hover,.cta:hover{background:#355743;text-decoration:none}section{border-top:1px solid #adb6aa;padding:52px 0;align-items:start}section>div:first-child{width:37%}h2{font-size:34px;letter-spacing:-1px;margin:14px 0}.demo{width:57%;border:1px solid #bdc6ba;background:#fffff9;border-radius:14px;padding:26px}.controls{justify-content:start;gap:12px;flex-wrap:wrap}#cells{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:21px 0}span{display:grid;place-items:center;background:#d7e5d1;border-radius:5px;height:54px;font:bold 18px monospace}.out{opacity:.29}.mid{background:#ff6937;color:#171f19}.found{background:#192e25;color:white}select{font:inherit;padding:5px;background:transparent;border:1px solid #adb6aa;border-radius:5px}output{display:block;min-height:50px;line-height:1.6;font-size:15px}button+button{background:transparent;color:inherit;border:1px solid #adb6aa}button+button:hover{background:#eff1e9}button:disabled{opacity:.5;cursor:default}footer{border-top:1px solid #adb6aa} @media(max-width:760px){header,section{display:block;padding:36px 0}header img{display:block;width:min(100%,390px);margin:32px auto 0}section>div:first-child,.demo{width:100%}.demo{padding:16px}span{height:40px;font-size:14px}nav{height:68px;gap:16px}#cells{gap:3px}output{min-height:70px}}
+</style>
+<nav><b>TY<i>.</i></b><a href="#lab">算法实验</a><a href="https://github.com/Tif-Yang">GitHub ↗</a></nav>
+<header><div><small><i>●</i>　CODE &amp; NOTES</small><h1>Tif Yang<i>.</i></h1><p>你好，我是 Tif Yang。这里收录我的编程笔记和小实验。<br>从一道题出发，把解法做成可以动手试的例子。</p><a class="cta" href="#lab">试试二分查找　↓</a></div><img src="steps.svg" alt="橙色小球跳过七级阶梯"></header>
+<section id="lab"><div><small><i>01 /</i> BINARY SEARCH</small><h2>二分查找</h2><p>在一组从小到大的数里找目标。先看中间的数，如果它偏小，就排除它和左边的数。如果它偏大，就排除它和右边的数。</p><a href="https://github.com/Tif-Yang/Leetcode">Leetcode 练习仓库 ↗</a></div>
+<div class="demo"><label>目标数字　<select id="target"></select></label><div id="cells"></div><output aria-live="polite" id="status"></output><div class="controls"><button id="next">比较一次 →</button><button id="reset">重置</button></div></div></section>
+<footer><b>Tif Yang</b><a href="#">回到顶部 ↑</a></footer>
+<script>
+const nums=[2,5,8,12,17,23,31,42,56], $=id=>document.getElementById(id)
+for(const n of nums)$('target').add(new Option(n,n))
+$('target').value=42
+let l,r,m,steps
+function draw(found,msg){
+ m=Math.floor((l+r)/2)
+ $('cells').replaceChildren(...nums.map((n,i)=>{
+ const e=document.createElement('span');e.textContent=n
+ e.className=i===m?(found?'found':'mid'):i<l||i>r?'out':''
+ return e}))
+ $('status').textContent=msg+(found?'':'下一次比较 '+nums[m]+' 和 '+$('target').value+'。')
+ $('next').disabled=found
+}
+function start(){l=steps=0;r=nums.length-1;draw(false,'橙色标出当前的中间数。')}
+$('target').onchange=$('reset').onclick=start
+$('next').onclick=()=>{
+ const n=nums[m],t=+$('target').value;steps++
+ if(n===t)return draw(true,'第 '+steps+' 次比较找到 '+t+'，它是第 '+(m+1)+' 个数。')
+ if(n<t)l=m+1;else r=m-1
+ draw(false,n+(n<t?' 偏小，往右找。':' 偏大，往左找。'))
+}
+start()
+</script></html>

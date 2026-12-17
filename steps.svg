@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#b8b9ac"/></pattern>
+<radialGradient id="sun" cx=".3" cy=".25" r=".8"><stop stop-color="#ffae5e"/><stop offset="1" stop-color="#fd4b18"/></radialGradient></defs>
+<rect width="500" height="400" fill="url(#dots)"/>
+<g stroke="#17251f" stroke-linejoin="round" stroke-width="2"><g transform="translate(348 94)">
+ <path d="M0 0l70 35 48-24v56l-48 24-70-35z" fill="#1c3029"/>
+ <path d="M0 0l70 35v56L0 56z" fill="#b1cbac"/>
+ <path d="M0 0l48-24 70 35-48 24z" fill="#f8f8ee"/>
+ <text x="16" y="26" transform="skewY(26.565)" font-family="monospace" font-size="13" stroke="none" fill="#17251f">07</text></g><g transform="translate(297 123)">
+ <path d="M0 0l70 35 48-24v56l-48 24-70-35z" fill="#1c3029"/>
+ <path d="M0 0l70 35v56L0 56z" fill="#b1cbac"/>
+ <path d="M0 0l48-24 70 35-48 24z" fill="#f8f8ee"/>
+ <text x="16" y="26" transform="skewY(26.565)" font-family="monospace" font-size="13" stroke="none" fill="#17251f">06</text></g><g transform="translate(246 152)">
+ <path d="M0 0l70 35 48-24v56l-48 24-70-35z" fill="#1c3029"/>
+ <path d="M0 0l70 35v56L0 56z" fill="#b1cbac"/>
+ <path d="M0 0l48-24 70 35-48 24z" fill="#f8f8ee"/>
+ <text x="16" y="26" transform="skewY(26.565)" font-family="monospace" font-size="13" stroke="none" fill="#17251f">05</text></g><g transform="translate(195 181)">
+ <path d="M0 0l70 35 48-24v56l-48 24-70-35z" fill="#1c3029"/>
+ <path d="M0 0l70 35v56L0 56z" fill="#b1cbac"/>
+ <path d="M0 0l48-24 70 35-48 24z" fill="#ff6836"/>
+ <text x="16" y="26" transform="skewY(26.565)" font-family="monospace" font-size="13" stroke="none" fill="#17251f">04</text></g><g transform="translate(144 210)">
+ <path d="M0 0l70 35 48-24v56l-48 24-70-35z" fill="#1c3029"/>
+ <path d="M0 0l70 35v56L0 56z" fill="#b1cbac"/>
+ <path d="M0 0l48-24 70 35-48 24z" fill="#f8f8ee"/>
+ <text x="16" y="26" transform="skewY(26.565)" font-family="monospace" font-size="13" stroke="none" fill="#17251f">03</text></g><g transform="translate(93 239)">
+ <path d="M0 0l70 35 48-24v56l-48 24-70-35z" fill="#1c3029"/>
+ <path d="M0 0l70 35v56L0 56z" fill="#b1cbac"/>
+ <path d="M0 0l48-24 70 35-48 24z" fill="#f8f8ee"/>
+ <text x="16" y="26" transform="skewY(26.565)" font-family="monospace" font-size="13" stroke="none" fill="#17251f">02</text></g><g transform="translate(42 268)">
+ <path d="M0 0l70 35 48-24v56l-48 24-70-35z" fill="#1c3029"/>
+ <path d="M0 0l70 35v56L0 56z" fill="#b1cbac"/>
+ <path d="M0 0l48-24 70 35-48 24z" fill="#f8f8ee"/>
+ <text x="16" y="26" transform="skewY(26.565)" font-family="monospace" font-size="13" stroke="none" fill="#17251f">01</text></g><ellipse cx="253" cy="186" rx="29" ry="10" fill="#a53719" stroke="none"/>
+<circle cx="247" cy="145" r="35" fill="url(#sun)"/>
+<path d="M93 191 Q155 12 211 111 M285 105Q331 5 404 72" fill="none" stroke-dasharray="5 6"/>
+<path d="M82 92h24m-12-12v24m285 181h28m-14-14v28" stroke-width="3"/></g></svg>
